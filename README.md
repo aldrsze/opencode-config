@@ -23,21 +23,24 @@ Windows:
 git clone https://github.com/aldrsze/opencode-config %USERPROFILE%\Projects\opencode-config
 ```
 
-Point `skills` at the clone in `~/.config/opencode/opencode.jsonc`:
+Point `skills` at the clone in `~/.config/opencode/opencode.jsonc`, or let the sync script copy everything. It copies `AGENTS.md`, `opencode.jsonc`, `cli.json`, and `skills/` into `~/.config/opencode`, and saves whatever it replaces as `<name>.bak`.
+
+Linux:
+
+```sh
+./scripts/sync.sh
+```
+
+Windows:
+
+```powershell
+.\scripts\sync.ps1
+```
 
 ```jsonc
 {
   "skills": ["~/Projects/opencode-config/skills"]
 }
-```
-
-Optional: symlink the files instead of copying, so edits stay in git.
-
-```sh
-cd ~/.config/opencode
-ln -sf ~/Projects/opencode-config/AGENTS.md AGENTS.md
-ln -sf ~/Projects/opencode-config/opencode.jsonc opencode.jsonc
-ln -sf ~/Projects/opencode-config/cli.json cli.json
 ```
 
 `service.json` is machine-local and secret. Never commit it.
