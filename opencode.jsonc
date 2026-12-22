@@ -7,6 +7,15 @@
   "skills": ["~/Projects/opencode-config/skills"],
   "policies": [{ "action": "provider.use", "resource": "github-copilot", "effect": "deny" }],
 
+  "mcp": {
+    "servers": {
+      "cloudflare": {
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp"
+      }
+    }
+  },
+
   "providers": {
 
     "google": {

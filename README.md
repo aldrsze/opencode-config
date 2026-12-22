@@ -5,7 +5,7 @@ My personal OpenCode setup: global rules, CLI config, and skills.
 | Path | What it is |
 | --- | --- |
 | `AGENTS.md` | Global rules and style |
-| `opencode.jsonc` | Main config (agent, skills path) |
+| `opencode.jsonc` | Main config (agent, skills path, MCP servers) |
 | `cli.json` | TUI config (theme, tabs, permissions) |
 | `skills/` | Each folder is one skill with a `SKILL.md` |
 
@@ -45,7 +45,34 @@ Windows:
 
 `service.json` is machine-local and secret. Never commit it.
 
+## MCP
+
+`opencode.jsonc` connects the Cloudflare API MCP server:
+
+```jsonc
+{
+  "mcp": {
+    "servers": {
+      "cloudflare": {
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp"
+      }
+    }
+  }
+}
+```
+
+The URL is not secret; OAuth tokens are stored by OpenCode outside the config. After syncing, run `/mcps` in OpenCode, pick `cloudflare`, and sign in.
+
 ## Skills
+
+Cloudflare skills are installed separately to `~/.agents/skills` (not tracked here):
+
+```sh
+npx skills add https://github.com/cloudflare/skills -g -a opencode --copy
+```
+
+Repo skills (`skills/`):
 
 | Skill | What it does |
 | --- | --- |
