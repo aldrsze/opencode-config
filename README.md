@@ -13,35 +13,17 @@ My personal OpenCode setup: global rules, CLI config, and skills.
 
 Linux/macOS:
 
-```sh
-git clone https://github.com/aldrsze/opencode-config ~/Projects/opencode-config
-```
-
-Windows:
-
-```sh
-git clone https://github.com/aldrsze/opencode-config %USERPROFILE%\Projects\opencode-config
-```
-
-Point `skills` at the clone in `~/.config/opencode/opencode.jsonc`, or let the sync script copy everything. It copies `AGENTS.md`, `opencode.jsonc`, `cli.json`, and `skills/` into `~/.config/opencode`, and saves whatever it replaces as `<name>.bak`.
-
-Linux:
-
-```sh
-./scripts/sync.sh
+```bash
+curl -fsSL "https://raw.githubusercontent.com/aldrsze/opencode-config/main/scripts/linux-setup.sh" | bash
 ```
 
 Windows:
 
 ```powershell
-.\scripts\sync.ps1
+irm "https://raw.githubusercontent.com/aldrsze/opencode-config/main/scripts/windows-setup.ps1" | iex
 ```
 
-```jsonc
-{
-  "skills": ["~/Projects/opencode-config/skills"]
-}
-```
+Both are safe to run twice. They copy `AGENTS.md`, `opencode.jsonc`, `cli.json`, and `skills/` into `~/.config/opencode`, and move anything they replace to `<name>.bak` first.
 
 `service.json` is machine-local and secret. Never commit it.
 

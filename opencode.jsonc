@@ -4,7 +4,7 @@
   "agent": "plan",
 
   // Personal skills repo (github.com/aldrsze/opencode-config).
-  "skills": ["~/Projects/opencode-config/skills"],
+  "skills": ["~/.config/opencode/skills"],
   "policies": [{ "action": "provider.use", "resource": "github-copilot", "effect": "deny" }],
 
   "providers": {
