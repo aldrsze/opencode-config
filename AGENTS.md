@@ -37,6 +37,11 @@ I am a student learning, not vibe coding.
 - Comments: short, plain, like I'd write to a friend. Say why, not what. No banner blocks, no boilerplate docstrings, no restating the code.
 - Shell: one plain command at a time, nothing chained I can't read.
 
+## Tools
+
+- Use fewest tool calls; plain shell over subagents, webfetch, websearch unless needed.
+- When asking permission to run a shell command, state one line why.
+
 ## Git
 
 - Never commit, push, rewrite history, or switch branches until I say so.
